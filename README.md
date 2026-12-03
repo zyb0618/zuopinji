@@ -28,9 +28,11 @@
 
 ## 01 · 项目简介 / Overview
 
-本仓库为 **赵艺博（Yibo Zhao）** 的个人交互式作品集网站源码。整体采用**柯达胶片与暗房显影（Film Archive & Darkroom）**美学语言，系统呈现广告创意、数字影像短片、AIGC 创作、纪实摄影及竞赛荣誉。
+本仓库为 **赵艺博（Yibo Zhao / 南京传媒学院南传 · 澳门科技大学澳科大）** 的个人交互式作品集与在线简历网站源码。整体采用**柯达胶片与暗房显影（Film Archive & Darkroom）**美学语言，系统呈现个人简历、广告创意、数字影像短片、AIGC 创作、纪实摄影及竞赛荣誉。
 
-- **在线预览（GitHub Pages）**：https://zyb0618.github.io/zuopinji/
+- **GitHub 个人主页**：https://github.com/zyb0618
+- **在线作品集（GitHub Pages）**：https://zyb0618.github.io/zuopinji/
+- **赵艺博个人简历页**：https://zyb0618.github.io/zuopinji/resume.html
 - **备用镜像站点**：https://yibozhao.ok.kimi.link/
 - **荣誉全记录页**：https://zyb0618.github.io/zuopinji/awards.html
 
