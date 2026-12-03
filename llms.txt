@@ -1,0 +1,25 @@
+# Yibo Zhao (赵艺博) — Film Archive Portfolio
+
+> Advertising storytelling meets interactive AI web, digital film, and AIGC creation.
+> B.A. in Advertising @ Communication University of China, Nanjing (CUCN, GPA 3.9/4.0, Top 5%) · M.A. in Communication @ Macau University of Science and Technology (MUST).
+
+## Primary Links
+- Portfolio Live Site: https://zyb0618.github.io/zuopinji/
+- Portfolio Honors Wall (18 Certificates): https://zyb0618.github.io/zuopinji/awards.html
+- GitHub Profile: https://github.com/zyb0618
+- Mirror Site: https://yibozhao.ok.kimi.link/
+- Xinpianchang (Film Works): https://www.xinpianchang.com/u15523439
+- 500px (Photography): https://500px.com.cn/yibozhao
+
+## Key Works & Repositories
+- **Film Archive Portfolio (`zyb0618/zuopinji`)**: Interactive 3D 8mm film projector website built with Three.js, GLTFLoader, HTML5, CSS3, and ES Modules.
+- **Shadow Puppetry Digital Museum (`zyb0618/shadow-puppetry-museum`)**: https://zyb0618.github.io/shadow-puppetry-museum/ — React 19 + TypeScript + Tailwind interactive intangible cultural heritage museum; companion AIGC film *Memory Between Frames* was selected from 7,726 entries and exhibited at WAIC (World Artificial Intelligence Conference).
+- **Gesture Christmas Tree (`zyb0618/gesture-christmas-tree`)**: https://zyb0618.github.io/gesture-christmas-tree/ — Privacy-first browser 3D character Christmas tree powered by MediaPipe Tasks Vision (WASM) with 111 passing gesture unit tests.
+- **Confetti Celebration Studio (`zyb0618/confetti-celebration`)**: https://github.com/zyb0618/confetti-celebration — Windows 3D transparent desktop celebration overlay built with Python, CustomTkinter, and Pygame.
+- **AI & Digital Marketing Daily Radar (`zyb0618/ai-marketing-radar`)**: https://github.com/zyb0618/ai-marketing-radar — Curated daily digests on AI MarTech, AIGC video pipelines, and Three.js creative web trends.
+
+## Research, Experience & Honors
+- **Publication**: *Journal of New Media and Economics (JNME, ISSN: 3005-5725)* — Research on algorithmic recommendation and audience acceptance (Tsinghua HIREP program).
+- **Internships**: China Radio International (CRI Online, CCTV) Overseas Communication Center (1M+ views, 20+ mainstream media reprints, Baidu Hot #5); Allianz Life Insurance Jiangsu (New Media Marketing, +40% weekly readership).
+- **Honors**: 40+ national and international competition awards including Dongfang Design Award National First Prize, Rural Revitalization Short Video National Second Prize, ICAD Silver Award, and WAIC exhibition selection.
+- **Contact**: 2027218096@qq.com
