@@ -6,9 +6,14 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://zyb0618.github.io/zuopinji/resume.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://zyb0618.github.io/zuopinji/awards.html</loc>
     <lastmod>2026-12-03</lastmod>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zyb0618.github.io/zuopinji/llms.txt</loc>
