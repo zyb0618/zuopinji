@@ -76,11 +76,32 @@
         .resume-link-card:hover { border-color: var(--ink); transform: translateY(-2px); background: var(--paper-dim); }
         .resume-link-card b { display: block; margin-bottom: 4px; }
         .resume-link-card span { font-size: 13px; color: var(--ink-soft); }
+        @media print {
+            #scrollProgress, #cursorDot, #cursorRing, .site-header, .resume-cta-row, .site-footer { display: none !important; }
+            body { background: #fff !important; color: #111 !important; }
+            .awards-page-head { padding-top: 12px !important; }
+            .resume-wrap { padding: 12px 0 0 !important; max-width: 100% !important; }
+            .resume-block { padding: 16px 0 !important; break-inside: avoid; }
+            .resume-link-card { border-color: #ccc !important; }
+        }
     </style>
 </head>
 <body>
+    <div id="scrollProgress"></div>
+    <div id="cursorDot"></div>
+    <div id="cursorRing"></div>
 
-    <a class="btn back-link" href="index.html">← 返回作品集首页</a>
+    <header class="site-header scrolled" id="siteHeader">
+        <a class="brand" href="index.html"><span class="dot"></span>赵艺博<small>YIBO ZHAO®</small></a>
+        <nav class="main-nav">
+            <a href="index.html">首页 <span class="en">Index</span></a>
+            <a href="index.html#about">档案 <span class="en">Profile</span></a>
+            <a href="index.html#works">作品 <span class="en">Works</span></a>
+            <a href="resume.html" class="active">简历 <span class="en">CV</span></a>
+            <a href="awards.html">荣誉 <span class="en">Honors</span></a>
+        </nav>
+        <span class="header-meta mono">Nanjing, CN — 2026</span>
+    </header>
 
     <header class="awards-page-head">
         <div class="section-head" style="margin-bottom:28px">
@@ -97,7 +118,8 @@
         <div class="resume-cta-row">
             <a class="btn" href="https://github.com/zyb0618" target="_blank" rel="me noopener">访问赵艺博 GitHub 主页 (zyb0618) ↗</a>
             <a class="btn ghost" href="index.html#works">浏览作品集项目 ↗</a>
-            <a class="btn ghost" href="awards.html">查看 18 项竞赛证书 ↗</a>
+            <a class="btn ghost" href="awards.html">查看 27 项竞赛与学术证书 ↗</a>
+            <button class="btn ghost" type="button" onclick="window.print()">打印 / 导出 PDF</button>
         </div>
     </header>
 
@@ -167,7 +189,7 @@
         <section class="resume-block">
             <h2>荣誉奖项与公益 <small>Honors &amp; Volunteering</small></h2>
             <ul class="resume-ul">
-                <li>累计获得 <strong>40+ 项</strong>国家级/国际级竞赛奖项：东方设计奖全国一等奖、乡村振兴短视频大赛全国二等奖、中国好创意全国三等奖及江苏一等奖、第 18 届大广赛全国总评审优秀奖、ICAD 国际设计大赛银奖、香港当代设计奖银奖等。</li>
+                <li>累计获得 <strong>40+ 项</strong>国家级/国际级竞赛奖项（网站已归档 <strong>27 份</strong>证书）：东方设计奖全国一等奖、第 20 届 iCAN 大学生创新创业大赛 AI 应用创新挑战赛复赛一等奖、乡村振兴短视频大赛全国二等奖、中国好创意全国三等奖及江苏一等奖、第 18 届大广赛全国总评审优秀奖、ICAD 国际设计大赛银奖、香港当代设计奖银奖等；论文录用证明见 <a href="awards.html" style="text-decoration:underline;text-decoration-color:var(--kodak-red)">荣誉墙 ↗</a>。</li>
                 <li>校招生就业志愿者协会部长，累计志愿服务 <strong>147.78 小时</strong>；500px 签约摄影师、南京摄影家协会文艺志愿者，摄影作品登陆学习强国等平台。</li>
                 <li>学院专题报道：<a href="https://mp.weixin.qq.com/s/EKhKLv-CSVaajQyErDbIbQ" target="_blank" rel="noopener" style="text-decoration:underline">《南传新发现：以热爱为笔，让创意落地》↗</a>。</li>
             </ul>

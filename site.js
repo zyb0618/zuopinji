@@ -81,6 +81,7 @@
     var dot = document.getElementById('cursorDot');
     var ring = document.getElementById('cursorRing');
     if (dot && ring && finePointer && !reduceMotion) {
+        document.documentElement.classList.add('has-custom-cursor');
         var mx = -100, my = -100, rx = -100, ry = -100;
         document.addEventListener('mousemove', function (e) {
             mx = e.clientX; my = e.clientY;
@@ -219,17 +220,56 @@
         });
     }
 
-    /* ---- 证书 Lightbox（主页与 awards.html 共用） ---- */
+    /* ---- 证书 Lightbox（主页与 awards.html 共用，支持左右翻阅） ---- */
     var lb = document.getElementById('lightbox');
     if (lb) {
         var lbImg = document.getElementById('lightboxImg');
         var lbCap = document.getElementById('lightboxCaption');
         var activeCard = null;
+        var activeIndex = -1;
         lb.setAttribute('aria-modal', 'true');
-        function openLb(src, caption, card) {
-            activeCard = card || null;
-            lbImg.src = src;
-            lbCap.textContent = caption || '';
+
+        if (!document.getElementById('lbPrev')) {
+            var prevBtn = document.createElement('button');
+            prevBtn.id = 'lbPrev';
+            prevBtn.className = 'lb-nav prev';
+            prevBtn.type = 'button';
+            prevBtn.setAttribute('aria-label', '上一张证书');
+            prevBtn.textContent = '←';
+            var nextBtn = document.createElement('button');
+            nextBtn.id = 'lbNext';
+            nextBtn.className = 'lb-nav next';
+            nextBtn.type = 'button';
+            nextBtn.setAttribute('aria-label', '下一张证书');
+            nextBtn.textContent = '→';
+            lb.appendChild(prevBtn);
+            lb.appendChild(nextBtn);
+        }
+
+        function getVisibleCards() {
+            return Array.prototype.slice.call(document.querySelectorAll('.award-card')).filter(function (c) {
+                return !c.hidden && c.style.display !== 'none';
+            });
+        }
+        function showCardAt(idx) {
+            var cards = getVisibleCards();
+            if (!cards.length) return;
+            activeIndex = (idx + cards.length) % cards.length;
+            var card = cards[activeIndex];
+            activeCard = card;
+            var title = card.querySelector('figcaption b');
+            var level = card.querySelector('.award-level');
+            var cap = '';
+            if (title) cap += title.textContent;
+            if (level) cap += ' · ' + level.textContent;
+            cap += ' (' + (activeIndex + 1) + ' / ' + cards.length + ')';
+            lbImg.src = card.getAttribute('data-full');
+            lbCap.textContent = cap;
+        }
+        function openLbByCard(card) {
+            var cards = getVisibleCards();
+            var idx = cards.indexOf(card);
+            showCardAt(idx >= 0 ? idx : 0);
             lb.classList.add('open');
             document.body.style.overflow = 'hidden';
             document.getElementById('lightboxClose').focus();
@@ -245,23 +285,23 @@
             var level = card.querySelector('.award-level');
             card.setAttribute('role', 'button');
             card.setAttribute('aria-label', '放大查看 ' + (title ? title.textContent : '证书') + (level ? ' · ' + level.textContent : ''));
-            function open() {
-                var cap = '';
-                if (title) cap += title.textContent;
-                if (level) cap += ' · ' + level.textContent;
-                openLb(card.getAttribute('data-full'), cap, card);
-            }
+            function open() { openLbByCard(card); }
             card.addEventListener('click', open);
             card.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
             });
         });
+        document.getElementById('lbPrev').addEventListener('click', function () { showCardAt(activeIndex - 1); });
+        document.getElementById('lbNext').addEventListener('click', function () { showCardAt(activeIndex + 1); });
         document.getElementById('lightboxClose').addEventListener('click', closeLb);
         lb.addEventListener('click', function (e) {
             if (e.target === lb) closeLb();
         });
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLb();
+            else if (e.key === 'ArrowLeft') showCardAt(activeIndex - 1);
+            else if (e.key === 'ArrowRight') showCardAt(activeIndex + 1);
         });
     }
 })();

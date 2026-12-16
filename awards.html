@@ -5,34 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>荣誉墙 — 赵艺博 · 胶片档案</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <meta name="description" content="赵艺博的竞赛荣誉全记录：全国一等奖、全国二等奖、国际设计大赛银奖等 18 项奖项证书。">
+    <meta name="description" content="赵艺博的竞赛与学术荣誉全记录：东方设计奖全国一等奖、iCAN AI挑战赛一等奖、ICAD国际银奖、JNME期刊论文录用等 27 项证书。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Noto+Serif+SC:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="site.css">
 </head>
 <body>
+    <div id="scrollProgress"></div>
+    <div id="cursorDot"></div>
+    <div id="cursorRing"></div>
 
-    <a class="btn back-link" href="index.html">← 返回首页</a>
+    <header class="site-header scrolled" id="siteHeader">
+        <a class="brand" href="index.html"><span class="dot"></span>赵艺博<small>YIBO ZHAO®</small></a>
+        <nav class="main-nav">
+            <a href="index.html">首页 <span class="en">Index</span></a>
+            <a href="index.html#about">档案 <span class="en">Profile</span></a>
+            <a href="index.html#works">作品 <span class="en">Works</span></a>
+            <a href="resume.html">简历 <span class="en">CV</span></a>
+            <a href="awards.html" class="active">荣誉 <span class="en">Honors</span></a>
+        </nav>
+        <span class="header-meta mono">Nanjing, CN — 2026</span>
+    </header>
 
     <header class="awards-page-head">
         <div class="section-head" style="margin-bottom:28px">
             <span class="no mono">ARCHIVE</span>
             <span class="label">荣誉全记录 / Full Honors</span>
             <span class="rule"></span>
-            <span class="tag mono">18 Certificates</span>
+            <span class="tag mono">27 Certificates</span>
         </div>
         <h1 class="awards-page-title reveal-clip">荣誉墙<span class="en">Wall of Honors</span></h1>
-        <p style="color:var(--ink-soft);margin:18px 0 0;max-width:36em">从全国一等奖到国际设计大赛银奖——每一张证书背后，都是一次跳出舒适区的备赛。点击任意证书可放大查看。</p>
+        <p style="color:var(--ink-soft);margin:18px 0 0;max-width:38em">从全国一等奖、国际设计银奖到国际期刊论文录用——每一张证书背后，都是一次跳出舒适区的备赛。点击任意证书可放大并左右翻阅。</p>
     </header>
 
-    <main class="section" style="padding-top:clamp(36px,5vw,64px)">
+    <main class="section" style="padding-top:clamp(32px,4.5vw,56px)">
+        <div class="awards-filter" id="awardsFilter" role="tablist" aria-label="荣誉分类筛选"></div>
         <div class="award-grid" id="awardGrid"></div>
         <p class="mono" style="margin-top:40px;color:var(--ink-soft)">另：学院公众号《南传新发现》专题报道 — <a href="https://mp.weixin.qq.com/s/EKhKLv-CSVaajQyErDbIbQ" target="_blank" rel="noopener" style="text-decoration:underline;text-decoration-color:var(--kodak-red);text-underline-offset:4px">「以热爱为笔，让创意落地」↗</a></p>
     </main>
 
     <footer class="site-footer">
         <span class="mono">© 2026 Yibo Zhao · Developed in the darkroom</span>
+        <a class="mono" href="resume.html">个人简历 CV</a>
         <a class="mono" href="index.html#contact">联络我 ↗</a>
     </footer>
 
@@ -46,35 +61,79 @@
     </div>
 
     <script>
-        // 奖项数据（与证书文件一一对应）
         var AWARDS = [
-            { img: 'dongfang-g1', title: '东方设计奖', level: '全国一等奖', cls: 'national' },
-            { img: 'xiangcun-g2', title: '全国青少年乡村振兴知识科普暨短视频大赛', level: '全国二等奖', cls: 'national' },
-            { img: 'haochuangyi-g3', title: '中国好创意暨全国数字艺术设计大赛 · 数字摄影类', level: '全国三等奖', cls: 'national' },
-            { img: 'haochuangyi-s1', title: '中国好创意暨全国数字艺术设计大赛 · 数字摄影类', level: '江苏赛区一等奖', cls: 'provincial' },
-            { img: 'daguangshi-g', title: '第 18 届全国大学生广告艺术大赛', level: '全国总评审优秀奖', cls: 'national' },
-            { img: 'daguangshi-s2', title: '全国大学生广告艺术大赛', level: '江苏赛区二等奖', cls: 'provincial' },
-            { img: 'icad-silver', title: 'ICAD 国际当代青年美术设计大赛', level: '银奖', cls: 'silver' },
-            { img: 'hk-silver', title: '香港当代设计奖', level: '银奖', cls: 'silver' },
-            { img: 'huaxia-bronze', title: '华夏奖', level: '铜奖', cls: 'silver' },
-            { img: 'nianjian-bronze', title: '中国当代大学生艺术作品年鉴', level: '铜奖', cls: 'silver' },
-            { img: 'jilin-s2', title: '吉林省大学生广告创意大赛', level: '省二等奖', cls: 'provincial' },
-            { img: 'milan-s3', title: '米兰设计周 · 中国结主题两岸同源视频', level: '江苏赛区三等奖', cls: 'provincial' },
-            { img: 'weilai-s3', title: '未来设计师 · 全国高校数字艺术设计大赛', level: '省三等奖', cls: 'provincial' },
-            { img: 'jindu', title: '金犊奖 · 中国结主题两岸同源视频', level: '优秀奖', cls: 'provincial' },
-            { img: 'zhongyou', title: '中邮保险杯江苏高校金融教育短视频大赛', level: '三等奖', cls: 'provincial' },
-            { img: 'xinmeiti', title: '全国大学生新媒体创新创意大赛', level: '三等奖', cls: 'national' },
-            { img: 'yazhou', title: '亚洲大学生创意设计展', level: '三等奖', cls: 'silver' },
-            { img: 'guoan', title: '国安短视频大赛', level: '校一等奖', cls: 'provincial' }
+            { img: 'dongfang-g1', title: '东方设计奖', level: '全国一等奖', cls: 'national', cat: 'national' },
+            { img: 'ican-ai-g1', title: '第二十届 iCAN 大学生创新创业大赛 · AI 应用创新挑战赛', level: '复赛一等奖', cls: 'national', cat: 'national' },
+            { img: 'xiangcun-g2', title: '全国青少年乡村振兴知识科普暨短视频大赛', level: '全国二等奖', cls: 'national', cat: 'national' },
+            { img: 'haochuangyi-g3', title: '中国好创意暨全国数字艺术设计大赛 · 数字摄影类', level: '全国三等奖', cls: 'national', cat: 'national' },
+            { img: 'daguangshi-g', title: '第 18 届全国大学生广告艺术大赛', level: '全国总评审优秀奖', cls: 'national', cat: 'national' },
+            { img: 'xinmeiti', title: '全国大学生新媒体创新创意大赛', level: '全国三等奖', cls: 'national', cat: 'national' },
+            { img: 'xinmeiti-photo', title: '第四届大学生新媒体大赛 · 摄影组', level: '优秀奖', cls: 'national', cat: 'national' },
+            { img: 'shanghai-daguangjie', title: '第 24 届上海国际大学生广告节', level: '入围奖', cls: 'national', cat: 'national' },
+            { img: 'xiangcun-2025-youxiu', title: '2025 全国大学生乡村振兴短视频大赛', level: '优秀奖', cls: 'national', cat: 'national' },
+
+            { img: 'icad-silver', title: 'ICAD 国际当代青年美术设计大赛', level: '国际银奖', cls: 'silver', cat: 'intl' },
+            { img: 'hk-silver', title: '香港当代设计奖', level: '银奖', cls: 'silver', cat: 'intl' },
+            { img: 'huaxia-bronze', title: '华夏奖', level: '铜奖', cls: 'silver', cat: 'intl' },
+            { img: 'yazhou', title: '亚洲大学生创意设计展', level: '三等奖', cls: 'silver', cat: 'intl' },
+            { img: 'hk-illustration', title: '2025 香港插画大赛（HKIC）', level: '入围奖', cls: 'silver', cat: 'intl' },
+            { img: 'nianjian-bronze', title: '中国当代大学生艺术作品年鉴', level: '铜奖', cls: 'silver', cat: 'intl' },
+            { img: 'nianjian-admit', title: '2026《中国当代大学生艺术作品年鉴》', level: '入编证书', cls: 'silver', cat: 'intl' },
+
+            { img: 'jnme-paper', title: 'Journal of New Media and Economics (JNME)', level: '国际期刊论文录用', cls: 'academic', cat: 'academic' },
+
+            { img: 'haochuangyi-s1', title: '中国好创意暨全国数字艺术设计大赛 · 数字摄影类', level: '江苏赛区一等奖', cls: 'provincial', cat: 'provincial' },
+            { img: 'daguangshi-s2', title: '全国大学生广告艺术大赛', level: '江苏赛区二等奖', cls: 'provincial', cat: 'provincial' },
+            { img: 'jilin-s2', title: '吉林省大学生广告创意大赛', level: '省二等奖', cls: 'provincial', cat: 'provincial' },
+            { img: 'milan-s3', title: '米兰设计周 · 中国结主题两岸同源视频', level: '江苏赛区三等奖', cls: 'provincial', cat: 'provincial' },
+            { img: 'weilai-s3', title: '未来设计师 · 全国高校数字艺术设计大赛', level: '省三等奖', cls: 'provincial', cat: 'provincial' },
+            { img: 'jindu', title: '金犊奖 · 中国结主题两岸同源视频', level: '优秀奖', cls: 'provincial', cat: 'provincial' },
+            { img: 'zhongyou', title: '中邮保险杯江苏高校金融教育短视频大赛', level: '省三等奖', cls: 'provincial', cat: 'provincial' },
+            { img: 'zijin-popular', title: '紫金科普公益大赛', level: '优秀奖', cls: 'provincial', cat: 'provincial' },
+            { img: 'tiaozhanbei-s2', title: '南京传媒学院“挑战杯”创业计划竞赛选拔赛', level: '院级二等奖', cls: 'provincial', cat: 'provincial' },
+            { img: 'guoan', title: '国安短视频大赛', level: '校一等奖', cls: 'provincial', cat: 'provincial' }
         ];
 
+        var TABS = [
+            { id: 'all', label: '全部' },
+            { id: 'national', label: '国家级' },
+            { id: 'intl', label: '国际及港澳台 / 年鉴' },
+            { id: 'provincial', label: '省级与校级' },
+            { id: 'academic', label: '学术出版' }
+        ];
+
+        var filterEl = document.getElementById('awardsFilter');
         var grid = document.getElementById('awardGrid');
+
         grid.innerHTML = AWARDS.map(function (a, i) {
-            return '<figure class="award-card reveal" style="--d:' + (i % 3) * 0.06 + 's" data-full="awards/' + a.img + '.jpg" tabindex="0">'
+            return '<figure class="award-card reveal" data-cat="' + a.cat + '" style="--d:' + (i % 3) * 0.05 + 's" data-full="awards/' + a.img + '.jpg" tabindex="0">'
                 + '<div class="award-img"><img src="awards/' + a.img + '.jpg" alt="' + a.title + a.level + '证书" loading="lazy"></div>'
                 + '<figcaption><b>' + a.title + '</b><span class="award-level ' + a.cls + '">' + a.level + '</span></figcaption>'
                 + '</figure>';
         }).join('');
+
+        function countCat(id) {
+            return id === 'all' ? AWARDS.length : AWARDS.filter(function (a) { return a.cat === id; }).length;
+        }
+        filterEl.innerHTML = TABS.map(function (t, i) {
+            return '<button class="award-tab' + (i === 0 ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" data-cat="' + t.id + '">' + t.label + ' <b>' + countCat(t.id) + '</b></button>';
+        }).join('');
+
+        filterEl.addEventListener('click', function (e) {
+            var btn = e.target.closest('.award-tab');
+            if (!btn) return;
+            var cat = btn.getAttribute('data-cat');
+            filterEl.querySelectorAll('.award-tab').forEach(function (b) {
+                var on = b === btn;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            grid.querySelectorAll('.award-card').forEach(function (c) {
+                var show = (cat === 'all' || c.getAttribute('data-cat') === cat);
+                c.hidden = !show;
+                c.style.display = show ? '' : 'none';
+            });
+        });
     </script>
     <script src="site.js" defer></script>
 </body>

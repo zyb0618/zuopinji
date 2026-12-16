@@ -67,6 +67,14 @@ body::after {
 }
 
 /* ============ 自定义光标 ============ */
+html.has-custom-cursor,
+html.has-custom-cursor body,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor .work-row,
+html.has-custom-cursor .award-card {
+    cursor: none !important;
+}
 #cursorDot, #cursorRing {
     position: fixed;
     top: 0; left: 0;
@@ -828,7 +836,32 @@ body::after {
     .press-arrow { display: none; }
 }
 
-/* ---- 荣誉墙 ---- */
+/* ---- 荣誉墙 & 筛选 ---- */
+.awards-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: clamp(22px, 3vw, 34px);
+}
+.award-tab {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-soft);
+    transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+.award-tab:hover { border-color: var(--ink); color: var(--ink); }
+.award-tab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+}
+.award-tab b { font-weight: 500; opacity: 0.7; margin-left: 4px; }
+
 .award-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -851,13 +884,20 @@ body::after {
 }
 .award-img {
     aspect-ratio: 4 / 3;
+    padding: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--paper-dim);
+    background: #f5f1e8;
     overflow: hidden;
 }
-.award-img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.4s var(--ease-out); }
+.award-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    box-shadow: 0 3px 10px rgba(20,20,18,0.08);
+    transition: transform 0.4s var(--ease-out);
+}
 .award-card:hover .award-img img { transform: scale(1.04); }
 .award-card figcaption { padding: 14px 4px 4px; display: flex; flex-direction: column; gap: 8px; }
 .award-card figcaption b { font-size: 15px; font-weight: 700; line-height: 1.5; }
@@ -871,6 +911,7 @@ body::after {
 .award-level.national { background: var(--kodak-red); color: #fff; }
 .award-level.provincial { background: var(--kodak); color: var(--ink); }
 .award-level.silver { background: var(--ink); color: var(--paper); }
+.award-level.academic { background: #1e3a5f; color: #fff; }
 
 /* ---- 证书放大 Lightbox ---- */
 #lightbox {
@@ -881,19 +922,19 @@ body::after {
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 4vh 4vw;
+    padding: 4vh 5vw;
 }
 #lightbox.open { display: flex; }
 #lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; }
 #lightboxImg {
-    max-width: min(1000px, 92vw);
-    max-height: 82vh;
+    max-width: min(1000px, 86vw);
+    max-height: 80vh;
     object-fit: contain;
     background: #fff;
     animation: lbIn 0.3s var(--ease-out);
 }
 @keyframes lbIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
-#lightboxCaption { color: rgba(250,249,246,0.8); font-size: 12px; }
+#lightboxCaption { color: rgba(250,249,246,0.86); font-size: 12px; text-align: center; }
 #lightboxClose {
     position: absolute;
     top: 22px; right: 26px;
@@ -905,6 +946,30 @@ body::after {
     padding: 12px 20px;
     border-radius: 999px;
     z-index: 2;
+}
+.lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(250,249,246,0.28);
+    background: rgba(18,18,16,0.65);
+    color: #faf9f6;
+    font-size: 18px;
+    display: grid;
+    place-items: center;
+    transition: border-color 0.25s, background 0.25s;
+    z-index: 2;
+}
+.lb-nav:hover { border-color: var(--kodak); background: var(--kodak); color: var(--ink); }
+.lb-nav.prev { left: 20px; }
+.lb-nav.next { right: 20px; }
+@media (max-width: 640px) {
+    .lb-nav { width: 38px; height: 38px; top: auto; bottom: 20px; transform: none; }
+    .lb-nav.prev { left: 20px; }
+    .lb-nav.next { right: 20px; }
 }
 
 /* ---- 联络链接行 ---- */
