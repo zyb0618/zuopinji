@@ -100,19 +100,27 @@
             <span>EST. 2026</span>
         </div>
 
-        <h1 class="hero-title">
-            <span class="cn reveal-clip">赵艺博<span class="reg">®</span></span>
-            <span class="en reveal-clip" style="--d:.12s"><button class="star" id="kodakStar" type="button" aria-label="触发柯达时刻彩蛋" title="点我有彩蛋">✳</button>Film Archive</span>
-        </h1>
+        <div class="hero-stage">
+            <h1 class="hero-title">
+                <span class="cn reveal-clip">赵艺博<span class="reg">®</span></span>
+                <span class="en reveal-clip" style="--d:.12s"><button class="star" id="kodakStar" type="button" aria-label="触发柯达时刻彩蛋" title="点我有彩蛋">✳</button>Film Archive</span>
+            </h1>
 
-        <div class="hero-grid">
+            <!-- 互动 3D：8mm 放映机 -->
+            <div class="hero-3d" id="hero3dStage" role="button" tabindex="0" aria-pressed="false" aria-label="互动 8mm 放映机：拖动旋转；点击开关拨杆放映；点击镜头合焦切帧；点击速度盘切换 18/24/48 FPS；点击卷轴拨转；双击触发彩蛋">
+                <div class="hero-3d-badge mono" aria-hidden="true"><i></i><span id="projectorStatus">STANDBY · 点击放映</span></div>
+                <canvas id="hero3dCanvas"></canvas>
+                <span class="hero-3d-hint mono">拖动旋转 · 拨开关放映 · 点镜头换帧 · 双击有彩蛋</span>
+            </div>
+
             <ul class="hero-roles reveal" style="--d:.2s">
                 <li>广告设计</li>
                 <li>数字影像</li>
                 <li>动态图形</li>
                 <li>AIGC 创作</li>
             </ul>
-            <div class="reveal" style="--d:.3s">
+
+            <div class="hero-intro reveal" style="--d:.3s">
                 <p class="hero-desc">南京传媒学院广告学专业。从策划、拍摄到剪辑独立完成，习惯用项目验证想法，用作品说话——每一段文案与每一帧画面，都值得像胶片一样被认真对待。</p>
                 <div class="hero-cta">
                     <a class="btn magnetic" href="#works">查看作品 <span class="arr">↗</span></a>
@@ -121,21 +129,14 @@
             </div>
         </div>
 
-        <!-- 互动 3D：8mm 放映机 -->
-        <div class="hero-3d" id="hero3dStage" role="button" tabindex="0" aria-pressed="false" aria-label="互动 8mm 放映机：拖动旋转；点击开关拨杆放映；点击镜头合焦切帧；点击速度盘切换 18/24/48 FPS；点击卷轴拨转；双击触发彩蛋">
-            <canvas id="hero3dCanvas"></canvas>
-            <div class="hero-3d-badge mono" aria-hidden="true"><i></i><span id="projectorStatus">STANDBY · 点击放映</span></div>
-            <span class="hero-3d-hint mono">拖动旋转 · 拨开关放映 · 点镜头换帧 · 双击有彩蛋</span>
-        </div>
-
         <!-- 胶片走马 -->
         <div class="filmstrip" aria-label="作品胶片走马">
             <div class="strip-track" id="stripTrack">
-                <figure><img src="project1.webp" alt="光影叙事"></figure>
-                <figure><img src="project2.webp" alt="显影时间"></figure>
-                <figure><img src="project3.webp" alt="帧间记忆"></figure>
-                <figure><img src="project4.webp" alt="城市显影"></figure>
-                <figure><img src="1.jpg" alt="肖像"></figure>
+                <figure class="frame-wide"><img src="project1.webp" alt="光影叙事"></figure>
+                <figure class="frame-wide"><img src="project2.webp" alt="显影时间"></figure>
+                <figure class="frame-square"><img src="project3.webp" alt="帧间记忆"></figure>
+                <figure class="frame-square"><img src="project4.webp" alt="城市显影"></figure>
+                <figure class="frame-classic"><img src="1.jpg" alt="肖像"></figure>
             </div>
         </div>
 
@@ -204,7 +205,7 @@
             <span class="tag mono">2022 — 2026</span>
         </div>
 
-        <a class="work-row reveal" href="https://www.xinpianchang.com/a13389649?from=webShare&channel=copyLink" target="_blank" rel="noopener" data-img="project1.webp">
+        <a class="work-row reveal" href="https://www.xinpianchang.com/a13389649?from=webShare&channel=copyLink" target="_blank" rel="noopener" data-img="project1.webp" data-ratio="wide">
             <div class="work-inner">
                 <span class="work-no" data-year="2025">01</span>
                 <div>
@@ -219,7 +220,7 @@
             </div>
         </a>
 
-        <a class="work-row reveal" href="https://city.cri.cn/2026-03-18/d1fddc13-b792-4d52-6606-48f137d5430f.html" target="_blank" rel="noopener" data-img="project2.webp">
+        <a class="work-row reveal" href="https://city.cri.cn/2026-03-18/d1fddc13-b792-4d52-6606-48f137d5430f.html" target="_blank" rel="noopener" data-img="project2.webp" data-ratio="wide">
             <div class="work-inner">
                 <span class="work-no" data-year="2026">02</span>
                 <div>
@@ -234,7 +235,7 @@
             </div>
         </a>
 
-        <a class="work-row reveal" href="https://www.xinpianchang.com/a13672812" target="_blank" rel="noopener" data-img="project3.webp">
+        <a class="work-row reveal" href="https://www.xinpianchang.com/a13672812" target="_blank" rel="noopener" data-img="project3.webp" data-ratio="square">
             <div class="work-inner">
                 <span class="work-no" data-year="2026">03</span>
                 <div>
@@ -249,7 +250,7 @@
             </div>
         </a>
 
-        <a class="work-row reveal" href="https://500px.com.cn/yibozhao" target="_blank" rel="noopener" data-img="project4.webp">
+        <a class="work-row reveal" href="https://500px.com.cn/yibozhao" target="_blank" rel="noopener" data-img="project4.webp" data-ratio="square">
             <div class="work-inner">
                 <span class="work-no" data-year="2022 —">04</span>
                 <div>
@@ -331,10 +332,12 @@
     </section>
 
     <footer class="site-footer">
-        <span class="mono">© 2026 Yibo Zhao · Developed in the darkroom</span>
-        <a class="mono" href="https://github.com/zyb0618" target="_blank" rel="me noopener">GitHub @zyb0618 ↗</a>
-        <a class="mono" href="resume.html">个人简历 CV</a>
-        <a class="mono" href="#home">回到顶部 ↑</a>
+        <span class="mono footer-copy">© 2026 Yibo Zhao · Developed in the darkroom</span>
+        <div class="footer-links">
+            <a class="mono" href="https://github.com/zyb0618" target="_blank" rel="me noopener">GitHub @zyb0618 ↗</a>
+            <a class="mono" href="resume.html">个人简历 CV</a>
+            <a class="mono" href="#home">回到顶部 ↑</a>
+        </div>
     </footer>
 
     <!-- 证书放大 -->

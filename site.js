@@ -126,6 +126,7 @@
         document.querySelectorAll('.work-row').forEach(function (row) {
             row.addEventListener('mouseenter', function (e) {
                 pImg.src = row.getAttribute('data-img');
+                preview.setAttribute('data-ratio', row.getAttribute('data-ratio') || 'wide');
                 tx = e.clientX; ty = e.clientY;
                 px = tx; py = ty;
                 preview.classList.add('on');
@@ -139,12 +140,27 @@
                 visible = false;
             });
         });
+        window.addEventListener('scroll', function () {
+            if (visible) {
+                preview.classList.remove('on');
+                visible = false;
+            }
+        }, { passive: true });
         (function pLoop() {
             px += (tx - px) * 0.12;
             py += (ty - py) * 0.12;
             if (visible || preview.classList.contains('on')) {
-                preview.style.left = (px + 36) + 'px';
-                preview.style.top = (py - preview.offsetHeight / 2) + 'px';
+                var pw = preview.offsetWidth || 320;
+                var ph = preview.offsetHeight || 200;
+                var vw = window.innerWidth;
+                var vh = window.innerHeight;
+                var topMin = (header ? header.offsetHeight : 60) + 12;
+                var left = px + 36;
+                if (left + pw > vw - 16) left = Math.max(16, px - pw - 28);
+                var top = py - ph / 2;
+                top = Math.max(topMin, Math.min(vh - ph - 16, top));
+                preview.style.left = left + 'px';
+                preview.style.top = top + 'px';
             }
             requestAnimationFrame(pLoop);
         })();

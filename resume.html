@@ -60,7 +60,15 @@
     <link rel="stylesheet" href="site.css">
     <style>
         .resume-wrap { max-width: 980px; margin: 0 auto; padding: clamp(32px, 5vw, 60px) var(--pad) 80px; }
-        .resume-cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+        .resume-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+        .resume-cta-row .btn { justify-content: center; text-align: center; }
+        @media (max-width: 1180px) {
+            .resume-cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 680px; }
+            .resume-cta-row .btn { width: 100%; padding-inline: 18px; }
+        }
+        @media (max-width: 560px) {
+            .resume-cta-row { grid-template-columns: 1fr; max-width: none; }
+        }
         .resume-block { border-top: 1px solid var(--line); padding: 34px 0; }
         .resume-block h2 { font-size: clamp(22px, 2.8vw, 30px); margin-bottom: 18px; display: flex; align-items: baseline; gap: 12px; }
         .resume-block h2 small { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--ink-soft); font-weight: 400; text-transform: uppercase; }
@@ -71,11 +79,15 @@
         .resume-item-head span { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
         .resume-ul { padding-left: 20px; color: var(--ink-soft); }
         .resume-ul li { margin-bottom: 6px; }
-        .resume-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
-        .resume-link-card { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; transition: border-color 0.25s, transform 0.25s; display: block; }
+        .resume-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+        @media (max-width: 600px) {
+            .resume-links { grid-template-columns: 1fr; }
+        }
+        .resume-link-card { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; transition: border-color 0.25s, transform 0.25s; display: flex; flex-direction: column; gap: 6px; }
         .resume-link-card:hover { border-color: var(--ink); transform: translateY(-2px); background: var(--paper-dim); }
-        .resume-link-card b { display: block; margin-bottom: 4px; }
-        .resume-link-card span { font-size: 13px; color: var(--ink-soft); }
+        .resume-link-card b { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; line-height: 1.45; }
+        .resume-link-card b .arr { flex-shrink: 0; font-style: normal; font-weight: 400; opacity: 0.72; }
+        .resume-link-card span { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
         @media print {
             #scrollProgress, #cursorDot, #cursorRing, .site-header, .resume-cta-row, .site-footer { display: none !important; }
             body { background: #fff !important; color: #111 !important; }
@@ -168,19 +180,19 @@
             <p style="color:var(--ink-soft)">所有开源代码与在线交互体验站点均托管于 <strong><a href="https://github.com/zyb0618" target="_blank" rel="me noopener" style="text-decoration:underline;text-decoration-color:var(--kodak-red)">github.com/zyb0618</a></strong>：</p>
             <div class="resume-links">
                 <a class="resume-link-card" href="https://github.com/zyb0618" target="_blank" rel="me noopener">
-                    <b>GitHub 个人主页 · @zyb0618 ↗</b>
+                    <b>GitHub 个人主页 · @zyb0618 <i class="arr">↗</i></b>
                     <span>全部开源项目、每日 AI 营销雷达与技术栈概览</span>
                 </a>
                 <a class="resume-link-card" href="https://zyb0618.github.io/zuopinji/">
-                    <b>胶片档案作品集（Three.js 3D）↗</b>
+                    <b>胶片档案作品集（Three.js 3D）<i class="arr">↗</i></b>
                     <span>8mm 放映机交互网页 · 影视与摄影代表作集合</span>
                 </a>
                 <a class="resume-link-card" href="https://zyb0618.github.io/shadow-puppetry-museum/" target="_blank" rel="noopener">
-                    <b>光影千年 · AI 皮影数字体验馆 ↗</b>
+                    <b>光影千年 · AI 皮影数字体验馆 <i class="arr">↗</i></b>
                     <span>React 19 + TS · 同源短片从 7726 件中突围入展 WAIC</span>
                 </a>
                 <a class="resume-link-card" href="https://zyb0618.github.io/gesture-christmas-tree/" target="_blank" rel="noopener">
-                    <b>手势圣诞树（MediaPipe AI）↗</b>
+                    <b>手势圣诞树（MediaPipe AI）<i class="arr">↗</i></b>
                     <span>纯前端 8 步 AI 手势识别 3D 圣诞树 · 111 项单测通过</span>
                 </a>
             </div>
@@ -197,9 +209,11 @@
     </main>
 
     <footer class="site-footer">
-        <span class="mono">© 2026 赵艺博 Yibo Zhao · CUCN / MUST</span>
-        <a class="mono" href="https://github.com/zyb0618" target="_blank" rel="me noopener">GitHub @zyb0618 ↗</a>
-        <a class="mono" href="mailto:2027218096@qq.com">2027218096@qq.com</a>
+        <span class="mono footer-copy">© 2026 赵艺博 Yibo Zhao · CUCN / MUST</span>
+        <div class="footer-links">
+            <a class="mono" href="https://github.com/zyb0618" target="_blank" rel="me noopener">GitHub @zyb0618 ↗</a>
+            <a class="mono" href="mailto:2027218096@qq.com">2027218096@qq.com</a>
+        </div>
     </footer>
 
     <script src="site.js" defer></script>

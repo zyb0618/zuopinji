@@ -749,8 +749,12 @@ function init() {
         }
         const rect = stage.getBoundingClientRect();
         tip.textContent = partHint(part);
-        tip.style.left = (clientX - rect.left) + 'px';
-        tip.style.top = (clientY - rect.top - 14) + 'px';
+        const rawX = clientX - rect.left;
+        const rawY = clientY - rect.top - 14;
+        const safeX = Math.max(56, Math.min(rect.width - 56, rawX));
+        const safeY = Math.max(28, Math.min(rect.height - 16, rawY));
+        tip.style.left = safeX + 'px';
+        tip.style.top = safeY + 'px';
         tip.classList.add('show');
         stage.classList.add('has-part');
         stage.style.cursor = 'pointer';
@@ -758,8 +762,9 @@ function init() {
 
     function pickPart(clientX, clientY) {
         if (!ready || !model) return null;
-        const rect = stage.getBoundingClientRect();
+        const rect = canvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return null;
+        if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
         pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
         pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(pointerNDC, camera);
@@ -868,13 +873,17 @@ function init() {
     });
 
     function resize() {
-        const width = stage.clientWidth || 300;
-        const height = stage.clientHeight || 300;
+        const width = canvas.clientWidth || stage.clientWidth || 300;
+        const height = canvas.clientHeight || Math.round(width * 5 / 6) || 250;
         renderer.setSize(width, height, false);
-        camera.aspect = width / height;
+        const aspect = width / height;
+        camera.aspect = aspect;
+        camera.position.z = aspect < 1.15 ? 6.0 / Math.max(0.84, aspect / 1.15) : 6.0;
         camera.updateProjectionMatrix();
     }
-    new ResizeObserver(resize).observe(stage);
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    ro.observe(stage);
     resize();
 
     const lensPosition = new THREE.Vector3();
