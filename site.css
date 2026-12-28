@@ -1327,11 +1327,11 @@ html.has-custom-cursor .award-card {
 .channel-result strong{font:600 clamp(28px,3vw,54px) var(--serif);margin-right:8px}
 .channel small{display:block;color:#bdbab2;font:12px var(--mono);margin:6px 0}
 .case-link{display:table;border-bottom:2px solid var(--kodak);padding:4px 0;margin-top:23px;font-size:15px}
-.channel:hover .case-link,.case-link:hover{color:var(--kodak)}
+.channel-intro:hover .case-link,.case-link:hover{color:var(--kodak)}
 .triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,1vw,15px)}
 .triptych img{width:100%;aspect-ratio:323/430;object-fit:cover;transition:transform .4s}
-.triptych img:nth-child(2){transform:translateY(-9%)}
-.channel:hover .triptych img:nth-child(2){transform:translateY(-13%)}
+.triptych a:nth-child(2){transform:translateY(-9%)}
+.triptych a:is(:hover,:focus-visible) img{transform:translateY(-5px)}
 .web-pair,.film-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px)}
 .web-pair{margin:20px 0 clamp(60px,7vw,110px)}
 .web-pair a,.film-catalog a{border-top:1px solid var(--line-light);padding:26px 0}
@@ -1369,4 +1369,17 @@ html.has-custom-cursor .award-card {
  .film-catalog p,.web-pair span{font-size:14px}
  .web-pair a{padding:18px 0}
  .site-header .main-nav a{padding-block:7px}
+}
+
+#works .section-head{margin-bottom:12px}
+.work-jumps{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3vw,40px);margin-bottom:clamp(26px,4vw,56px);font:14px var(--mono)}
+.work-jumps a{padding:13px 0;color:#d2d0c8}
+#shorts,#interactive,#film-photo{scroll-margin-top:100px}
+.triptych a{display:block;min-width:0}
+.triptych span{display:block;font:13px var(--mono);padding-top:10px}
+.triptych a:is(:hover,:focus-visible),.work-jumps a:is(:hover,:focus-visible){color:var(--kodak)}
+@media(max-width:560px){
+    .work-jumps{font-size:12px;justify-content:space-between;gap:5px}
+    .triptych span{font-size:12px}
+    #works .section-head .tag{display:none}
 }

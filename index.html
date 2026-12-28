@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Noto+Serif+SC:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="site.css?v=folio3">
+    <link rel="stylesheet" href="site.css?v=folio4">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -157,29 +157,39 @@
             <span class="tag mono">2022 — 2026</span>
         </div>
 
-        <a class="channel" href="douyin.html">
-            <div>
+        <div class="work-jumps" role="navigation" aria-label="按作品类型跳转">
+            <a href="#shorts">AI 短片 ↓</a>
+            <a href="#interactive">交互作品 ↓</a>
+            <a href="#film-photo">影视与摄影 ↓</a>
+        </div>
+
+        <div class="channel" id="shorts">
+            <a href="douyin.html" class="channel-intro">
                 <span class="folio-label">A / AI 短片　·　DOUYIN</span>
                 <h2>Yibo 的影像实验</h2>
                 <p>用 45 秒讲一场白蛇斗法。高速切换镜头时，观众还能看清双方的位置和出招顺序吗？</p>
                 <div class="channel-result"><strong>28.4 万</strong> 白蛇斗法单条播放</div>
                 <small>抖音 · 2026.12.28</small>
-                <span class="case-link">查看账号与 6 部短片 →</span>
+                <span class="case-link">查看创作复盘与 6 部短片 →</span>
+            </a>
+            <div class="triptych">
+                <a href="https://www.douyin.com/video/7720195068049681139" target="_blank" rel="noopener"><img src="covers/white.jpg" alt=""><span>白蛇斗法 ↗</span></a>
+                <a href="https://www.douyin.com/video/7720501144171053147" target="_blank" rel="noopener"><img src="covers/mulan.jpg" alt=""><span>木兰 ↗</span></a>
+                <a href="https://www.douyin.com/video/7723128660488333658" target="_blank" rel="noopener"><img src="covers/wusong.jpg" alt=""><span>武松归来 ↗</span></a>
             </div>
-            <div class="triptych"><img src="covers/white.jpg" alt="白蛇斗法"><img src="covers/mulan.jpg" alt="木兰"><img src="covers/wusong.jpg" alt="武松"></div>
-        </a>
-        <h2 class="folio-label">B / 交互作品　·　INTERACTIVE</h2>
-        <div class="web-pair">
-            <a href="https://zyb0618.github.io/shadow-puppetry-museum/" target="_blank" rel="noopener"><strong>光影千年 ↗</strong><span>AI 皮影非遗数字体验馆 · iCAN 全国二等奖</span></a>
-            <a href="https://zyb0618.github.io/gesture-christmas-tree/" target="_blank" rel="noopener"><strong>手势圣诞树 ↗</strong><span>用手势控制 3D 场景 · MediaPipe</span></a>
         </div>
-        <h2 class="folio-label">C / 影视与摄影　·　FILM &amp; PHOTO</h2>
+        <h2 class="folio-label" id="interactive">B / 交互作品　·　INTERACTIVE</h2>
+        <div class="web-pair">
+            <a href="https://zyb0618.github.io/shadow-puppetry-museum/" target="_blank" rel="noopener"><strong>光影千年 ↗</strong><span>在线操纵皮影角色 · iCAN 全国二等奖</span></a>
+            <a href="https://zyb0618.github.io/gesture-christmas-tree/" target="_blank" rel="noopener"><strong>手势圣诞树 ↗</strong><span>用摄像头识别手势，控制 3D 场景</span></a>
+        </div>
+        <h2 class="folio-label" id="film-photo">C / 影视与摄影　·　FILM &amp; PHOTO</h2>
         <a class="work-row reveal" href="https://www.xinpianchang.com/a13389649?from=webShare&channel=copyLink" target="_blank" rel="noopener" data-img="project1.webp" data-ratio="wide">
             <div class="work-inner">
                 <span class="work-no" data-year="2025">01</span>
                 <div>
                     <h3 class="work-title">光影叙事<span class="en">Narrative of Light</span></h3>
-                    <p class="work-desc">取景甘肃兰州的文艺电影短片。担任编剧与灯光设计，全网播放量突破 50 万，获新片场金雀奖校园精英大赛最佳编剧、摄影二等奖，及松下 GOV 最佳编剧、最佳影片等荣誉。</p>
+                    <p class="work-desc">兰州取景的剧情短片。我负责编剧与灯光设计。全网播放超 50 万，获金雀奖校园精英大赛最佳编剧、摄影二等奖及松下 GOV 最佳编剧、最佳影片等奖项。</p>
                 </div>
                 <div class="work-side">
                     <span class="work-meta">编剧 / 灯光设计</span>
@@ -194,7 +204,7 @@
                 <span class="work-no" data-year="2026">02</span>
                 <div>
                     <h3 class="work-title">显影时间<span class="en">Developing Time</span></h3>
-                    <p class="work-desc">国际在线实习期间参与乡村振兴云南特色产业纪实项目，负责选题、文案与剪辑。全平台播放量破百万，被二十余家主流媒体转载，实现乡村文化内容破圈传播。</p>
+                    <p class="work-desc">国际在线云南特色产业纪实。我负责选题、文案和剪辑。全平台播放破百万，获 20 余家主流媒体转载。</p>
                 </div>
                 <div class="work-side">
                     <span class="work-meta">选题 / 文案 / 剪辑</span>
@@ -209,7 +219,7 @@
                 <span class="work-no" data-year="2026">03</span>
                 <div>
                     <h3 class="work-title">帧间记忆<span class="en">Memory Between Frames</span></h3>
-                    <p class="work-desc">聚焦皮影戏非遗文化的数字化科普短片。担任导演与 AIGCer，融合国风虚拟场景与传统皮影元素，以年轻化影像语言实现传统文化与 AI 创作的创新融合。</p>
+                    <p class="work-desc">皮影戏科普短片。我负责导演与 AI 影像制作，把传统皮影人物放进国风虚拟场景。</p>
                 </div>
                 <div class="work-side">
                     <span class="work-meta">导演 / AIGC</span>
@@ -224,7 +234,7 @@
                 <span class="work-no" data-year="2022 —">04</span>
                 <div>
                     <h3 class="work-title">城市显影<span class="en">Urban Development</span></h3>
-                    <p class="work-desc">城市人文、街巷纪实与自然风光原创实拍。以镜头捕捉日常光影与市井百态，在行摄中定格时光碎片，沉淀专属的影像审美与创作风格。</p>
+                    <p class="work-desc">街巷纪实与自然风光摄影。去 500px 看完整相册。</p>
                 </div>
                 <div class="work-side">
                     <span class="work-meta">摄影 / 纪实</span>
