@@ -18,7 +18,7 @@ function element(type, text, parent, cls) {
 }
 function render() {
   const q = $('search').value.trim().toLowerCase();
-  const matches = entries.filter(e => [e.day,e.place,e.text].join(' ').toLowerCase().includes(q));
+  const matches = entries.filter(e => [e.day,e.place,e.title,e.text].join(' ').toLowerCase().includes(q));
   $('total').textContent = '手记 · ' + matches.length;
   feed.replaceChildren();
   if (!matches.length) feed.textContent = q ? '没有找到相关手记。' : '第一篇手记，待显影。';
@@ -29,19 +29,35 @@ function render() {
     element('time',entry.day,stamp);
     element('div',entry.place,stamp);
     const body = element('div','',article);
-    if (entry.text) element('p',entry.text,body);
-    const gallery = element('div','',body,'photos');
-    entry.photos.forEach((src,i) => {
-      const btn = element('button','',gallery);
-      const img = element('img','',btn);
-      img.alt = entry.day + ' 照片 ' + (i+1);
-      img.loading = 'lazy';
-      img.src = src;
-      btn.onclick = () => {
-        $('light').querySelector('img').src = src;
-        $('light').showModal();
-      };
+    if (entry.title) element('h2',entry.title,body);
+    const paragraphs = entry.text.split('\n\n');
+    let first = 0;
+    function gallery(start,end) {
+      const group = element('div','',body,'photos');
+      if (entry.photoBreaks) group.classList.add('pair');
+      entry.photos.slice(start,end).forEach((src,offset) => {
+        const i = start + offset;
+        const btn = element('button','',group);
+        const img = element('img','',btn);
+        img.alt = entry.captions?.[i] || entry.day + ' 照片 ' + (i+1);
+        img.loading = 'lazy';
+        img.src = src;
+        btn.onclick = () => {
+          const full = $('light').querySelector('img');
+          full.src = src;
+          full.alt = img.alt;
+          $('light').showModal();
+        };
+      });
+    }
+    paragraphs.forEach((paragraph,index) => {
+      if (paragraph) element('p',paragraph,body);
+      if (entry.photoBreaks?.includes(index+1)) {
+        gallery(first,first+2);
+        first += 2;
+      }
     });
+    if (first < entry.photos.length) gallery(first,entry.photos.length);
     const actions = element('div','',body,'actions');
     element('button','制作分享卡片 ↗',actions).onclick = () => showCard(entry);
     const link = element('button','复制链接',actions);
@@ -198,7 +214,17 @@ async function showCard(entry) {
       const h = entry.text ? 596 : 1000;
       const scale = Math.max(928/img.width,h/img.height);
       const w0 = 928/scale, h0 = h/scale;
-      ctx.drawImage(img,(img.width-w0)/2,(img.height-h0)/2,w0,h0,76,190,928,h);
+      if (entry.title) {
+        const width = h * img.width / img.height;
+        ctx.drawImage(img,76,190,width,h);
+        ctx.font = 'bold 64px serif';
+        ctx.fillText(entry.title,108+width,495,884-width);
+        ctx.fillStyle = '#ffc800';
+        ctx.fillRect(108+width,542,90,9);
+        ctx.fillStyle = ink;
+      } else {
+        ctx.drawImage(img,(img.width-w0)/2,(img.height-h0)/2,w0,h0,76,190,928,h);
+      }
       y = 878;
     } catch {
       if (request !== version) return;
@@ -206,9 +232,10 @@ async function showCard(entry) {
       return;
     }
   }
-  ctx.font = (entry.text.length < 50 ? '54' : '43')+'px serif';
+  const copy = entry.excerpt || entry.text;
+  ctx.font = (copy.length < 50 ? '54' : '43')+'px serif';
   const lines = [];
-  for (const paragraph of entry.text.split('\n')) {
+  for (const paragraph of copy.split('\n')) {
     let line = '';
     for (const char of paragraph) {
       if (ctx.measureText(line+char).width > 920) { lines.push(line); line = ''; }

@@ -61,3 +61,7 @@ article p{font-size:17px}
 footer small{font-size:9px}
 #write,.primary{padding:8px 12px}
 }
+article h2{font-size:clamp(30px,4vw,48px);line-height:1.35;margin:0 0 1em}
+.photos.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.5vw,20px);margin:28px 0 36px}
+.photos.pair img{aspect-ratio:3/4}
+.photos.pair button{cursor:zoom-in}
