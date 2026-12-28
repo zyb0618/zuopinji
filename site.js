@@ -61,7 +61,7 @@
 
     /* ---- 当前区块导航高亮 ---- */
     var navLinks = document.querySelectorAll('.main-nav a');
-    var sections = ['home', 'about', 'works', 'contact'].map(function (id) {
+    var sections = ['home', 'works', 'about', 'awards', 'contact'].map(function (id) {
         return document.getElementById(id);
     });
     if ('IntersectionObserver' in window) {
@@ -69,7 +69,7 @@
             entries.forEach(function (e) {
                 if (e.isIntersecting) {
                     navLinks.forEach(function (a) {
-                        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+                        a.classList.toggle('active', a.getAttribute('href') === (e.target.id === 'awards' ? 'awards.html' : '#' + e.target.id));
                     });
                 }
             });

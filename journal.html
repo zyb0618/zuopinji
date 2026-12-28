@@ -5,17 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>个人手记 · 赵艺博的胶片档案</title>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="journal.css?v=notes2">
+<link rel="stylesheet" href="journal.css?v=folio3">
 <script src="journal.js?v=notes2" defer></script>
 </head>
 <body>
-<header><a href="./"><i></i> 赵艺博 <small>YIBO ZHAO®</small></a><nav><a href="./#works">作品</a><a href="awards.html">荣誉</a><button id="write">＋ 写手记</button></nav></header>
+<header><a href="./"><i></i> 赵艺博 <small>YIBO ZHAO®</small></a><nav class="main-nav" aria-label="主导航"><a href="index.html#works">作品</a>
+            <a href="index.html#about">关于</a>
+            <a href="awards.html">荣誉</a>
+            <a href="journal.html" class="active" aria-current="page">手记</a>
+            <a href="resume.html">简历</a>
+            <a href="index.html#contact">联系</a></nav></header>
 <main>
 <section class="cover">
 <div><small>FIELD NOTES &nbsp; / &nbsp; NANJING</small><h1>个人手记</h1><em>Journal</em><p>留一些篇幅，给镜头以外的日子。</p></div>
 <figure><img src="project4.webp" alt="繁花下的街道与行人"><figcaption>01 &nbsp; ▸ &nbsp; 城市显影　/　赵艺博</figcaption></figure>
 </section>
-<div class="bar"><strong id="total">时间线</strong><input type="search" id="search" aria-label="搜索手记" placeholder="搜索文字、地点或日期"></div>
+<div class="bar"><strong id="total">时间线</strong><button id="write">＋ 写手记</button><input type="search" id="search" aria-label="搜索手记" placeholder="搜索文字、地点或日期"></div>
 <section id="feed" aria-live="polite">正在读取手记…</section>
 </main>
 <footer><small>© YIBO ZHAO　/　FILM ARCHIVE</small><a href="./">返回作品集 ↗</a></footer>

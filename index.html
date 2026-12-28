@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Noto+Serif+SC:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="site.css?v=folio3">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -60,6 +60,7 @@
         "ICAD International Youth Art and Design Competition Silver Award"
       ],
       "sameAs": [
+        "https://www.douyin.com/user/MS4wLjABAAAAWHrhttL7l480eyErllqcQKEhyCvEnTHFIDEqWYsnifjEuD1M_-P2vI_7LaKXRuf0",
         "https://github.com/zyb0618",
         "https://zyb0618.github.io/shadow-puppetry-museum/",
         "https://zyb0618.github.io/gesture-christmas-tree/",
@@ -81,15 +82,13 @@
 
     <!-- 导航 -->
     <header class="site-header" id="siteHeader">
-        <a class="brand" href="#home"><span class="dot"></span>赵艺博<small>YIBO ZHAO®</small></a>
-        <nav class="main-nav">
-            <a href="#home" class="active">首页 <span class="en">Index</span></a>
-            <a href="#about">档案 <span class="en">Profile</span></a>
-            <a href="#works">作品 <span class="en">Works</span></a>
+        <a class="brand" aria-label="赵艺博 · 首页" href="#home"><span class="dot"></span>赵艺博<small>YIBO ZHAO®</small></a>
+        <nav class="main-nav" aria-label="主导航"><a href="#works">作品 <span class="en">Works</span></a>
+            <a href="#about">关于 <span class="en">About</span></a>
+            <a href="awards.html">荣誉 <span class="en">Honors</span></a>
             <a href="journal.html">手记 <span class="en">Journal</span></a>
             <a href="resume.html">简历 <span class="en">CV</span></a>
-            <a href="#contact">联络 <span class="en">Contact</span></a>
-        </nav>
+            <a href="#contact">联系 <span class="en">Contact</span></a></nav>
         <span class="header-meta mono">Nanjing, CN — 2026</span>
     </header>
 
@@ -97,7 +96,7 @@
     <section class="hero" id="home">
         <div class="hero-meta mono">
             <span>Personal Archive — Vol.01</span>
-            <span><i class="rec-dot"></i>Advertising · Film · Motion</span>
+            <span><i class="rec-dot"></i>Film · AI · Interaction</span>
             <span>EST. 2026</span>
         </div>
 
@@ -115,17 +114,17 @@
             </div>
 
             <ul class="hero-roles reveal" style="--d:.2s">
-                <li>广告设计</li>
+                <li>AI 影像</li>
                 <li>数字影像</li>
-                <li>动态图形</li>
-                <li>AIGC 创作</li>
+                <li>交互设计</li>
+                <li>内容运营</li>
             </ul>
 
             <div class="hero-intro reveal" style="--d:.3s">
-                <p class="hero-desc">南京传媒学院广告学专业。从策划、拍摄到剪辑独立完成，习惯用项目验证想法，用作品说话——每一段文案与每一帧画面，都值得像胶片一样被认真对待。</p>
+                <p class="hero-desc">我叫赵艺博，在南京传媒学院学广告。我用 AI 做国风短片，也把皮影戏做成可以亲手操纵的网页。</p>
                 <div class="hero-cta">
                     <a class="btn magnetic" href="#works">查看作品 <span class="arr">↗</span></a>
-                    <a class="btn ghost magnetic" href="#awards">浏览荣誉 <span class="arr">↗</span></a>
+                    <a class="btn ghost magnetic" href="resume.html">查看简历 <span class="arr">↗</span></a>
                 </div>
             </div>
         </div>
@@ -149,63 +148,32 @@
         </div>
     </section>
 
-    <!-- 档案 -->
-    <section class="section" id="about">
-        <div class="section-head">
-            <span class="no mono">(01)</span>
-            <span class="label">档案 / Profile</span>
-            <span class="rule"></span>
-            <span class="tag mono">Since 2003</span>
-        </div>
-
-        <h2 class="about-statement reveal">在这个数字化时代，我依然钟情于带有温度的事物——<mark>用项目验证想法，用作品说话。</mark></h2>
-
-        <div class="about-grid">
-            <div class="portrait-wrap reveal">
-                <img src="1.jpg" alt="赵艺博肖像">
-                <span class="portrait-caption">NANJING · 2025.03.15</span>
-            </div>
-            <div class="about-text reveal" style="--d:.15s">
-                <p>每一段文案、每一帧画面，都像是暗房里慢慢显影的胶片，需要耐心等待，才能看到最终的影像。</p>
-                <p><strong>我是一名南京传媒学院广告学专业学生</strong>，在校期间做过微电影社团社长，也带过志愿协会的媒体部门，从策划到拍摄到剪辑都能独立完成。</p>
-                <p>工作之余，我喜欢用胶片相机记录生活，在暗房里冲洗照片，感受那种不可复制的、带有偶然性的美。</p>
-                <div class="skill-list" id="skillList">
-                    <span data-skill="Copywriting" data-desc="从品牌 slogan 到长文案，擅长把策略翻译成有温度的表达。实习作品文案被二十余家主流媒体转载。">Copywriting</span><span data-skill="Content Planning" data-desc="选题策划与内容结构搭建，覆盖乡村振兴、非遗文化、城市纪实等题材。">Content Planning</span><span data-skill="Creative Conception" data-desc="以广告学方法论做创意发想，服务社会、让创意落地是核心准则。">Creative Conception</span><span data-skill="Photography" data-desc="胶片与数码双修，500px 签约创作者，偏爱自然光影与市井百态。">Photography</span><span data-skill="Video Editing" data-desc="剪辑节奏与叙事逻辑并重，能独立完成从素材到成片的全流程。">Video Editing</span><span data-skill="Platform Operation" data-desc="抖音账号「拆营销」主理人，拆解营销案例，实践平台内容运营。">Platform Operation</span><span data-skill="Trend Insight" data-desc="持续追踪传播趋势与平台机制，把洞察转化为可执行的选题。">Trend Insight</span><span data-skill="AIGC Creation" data-desc="AI 影像生成与传统工艺融合，皮影戏短片从全国 7726 件作品中脱颖而出并入展 WAIC。">AIGC Creation</span>
-                </div>
-                <div class="skill-detail" id="skillDetail" hidden>
-                    <span class="skill-detail-title mono" id="skillDetailTitle"></span>
-                    <p id="skillDetailDesc"></p>
-                </div>
-                <p class="skill-hint mono">↑ 点击标签查看详情</p>
-            </div>
-        </div>
-
-        <div class="stats reveal">
-            <div class="stat"><b>50<i>万+</i></b><span>《光影叙事》全网播放</span></div>
-            <div class="stat"><b>100<i>万+</i></b><span>国际在线实习作品 · 全网播放</span></div>
-            <div class="stat"><b>20<i>+</i></b><span>主流媒体转载</span></div>
-            <div class="stat"><b>40<i>+</i></b><span>竞赛奖项 · 学院公众号报道</span></div>
-        </div>
-
-        <a class="press-card reveal" href="https://mp.weixin.qq.com/s/EKhKLv-CSVaajQyErDbIbQ" target="_blank" rel="noopener">
-            <span class="press-badge mono">学院报道</span>
-            <div class="press-body">
-                <h3>「以热爱为笔，让创意落地」</h3>
-                <p>南京传媒学院新闻传播学院公众号《南传新发现》专题报道：四十余项竞赛奖项、专业第三、WAIC 展区入展——一名青年创作者的阶段性成长答卷。</p>
-            </div>
-            <span class="press-arrow">↗</span>
-        </a>
-    </section>
-
     <!-- 作品 -->
     <section class="section works on-dark" id="works">
         <div class="section-head">
-            <span class="no mono">(02)</span>
+            <span class="no mono">(01)</span>
             <span class="label">精选作品 / Selected Works</span>
             <span class="rule"></span>
             <span class="tag mono">2022 — 2026</span>
         </div>
 
+        <a class="channel" href="douyin.html">
+            <div>
+                <span class="folio-label">A / AI 短片　·　DOUYIN</span>
+                <h2>Yibo 的影像实验</h2>
+                <p>用 45 秒讲一场白蛇斗法。高速切换镜头时，观众还能看清双方的位置和出招顺序吗？</p>
+                <div class="channel-result"><strong>28.4 万</strong> 白蛇斗法单条播放</div>
+                <small>抖音 · 2026.12.28</small>
+                <span class="case-link">查看账号与 6 部短片 →</span>
+            </div>
+            <div class="triptych"><img src="covers/white.jpg" alt="白蛇斗法"><img src="covers/mulan.jpg" alt="木兰"><img src="covers/wusong.jpg" alt="武松"></div>
+        </a>
+        <h2 class="folio-label">B / 交互作品　·　INTERACTIVE</h2>
+        <div class="web-pair">
+            <a href="https://zyb0618.github.io/shadow-puppetry-museum/" target="_blank" rel="noopener"><strong>光影千年 ↗</strong><span>AI 皮影非遗数字体验馆 · iCAN 全国二等奖</span></a>
+            <a href="https://zyb0618.github.io/gesture-christmas-tree/" target="_blank" rel="noopener"><strong>手势圣诞树 ↗</strong><span>用手势控制 3D 场景 · MediaPipe</span></a>
+        </div>
+        <h2 class="folio-label">C / 影视与摄影　·　FILM &amp; PHOTO</h2>
         <a class="work-row reveal" href="https://www.xinpianchang.com/a13389649?from=webShare&channel=copyLink" target="_blank" rel="noopener" data-img="project1.webp" data-ratio="wide">
             <div class="work-inner">
                 <span class="work-no" data-year="2025">01</span>
@@ -269,6 +237,54 @@
         <div id="workPreview"><img src="project1.webp" alt=""></div>
     </section>
 
+    <!-- 档案 -->
+    <section class="section" id="about">
+        <div class="section-head">
+            <span class="no mono">(02)</span>
+            <span class="label">关于我 / About</span>
+            <span class="rule"></span>
+            <span class="tag mono">Since 2003</span>
+        </div>
+
+        <h2 class="about-statement reveal">同一个皮影人物，<mark>在银幕上怎么演，在网页里又怎么动？</mark></h2>
+
+        <div class="about-grid">
+            <div class="portrait-wrap reveal">
+                <img src="1.jpg" alt="赵艺博肖像">
+                <span class="portrait-caption">NANJING · 2025.03.15</span>
+            </div>
+            <div class="about-text reveal" style="--d:.15s">
+                <p>做皮影短片时，我要决定观众先看到什么。做数字体验馆时，我把选择交还给观众，让他们挑角色、试动作、自己演一段。</p>
+                <p><strong>我是一名南京传媒学院广告学专业学生</strong>，在校期间做过微电影社团社长，也带过志愿协会的媒体部门，从策划到拍摄到剪辑都能独立完成。</p>
+                <p>工作之余，我喜欢用胶片相机记录生活，在暗房里冲洗照片，感受那种不可复制的、带有偶然性的美。</p>
+                <div class="skill-list" id="skillList">
+                    <span data-skill="Copywriting" data-desc="从品牌 slogan 到长文案，擅长把策略翻译成有温度的表达。实习作品文案被二十余家主流媒体转载。">Copywriting</span><span data-skill="Content Planning" data-desc="选题策划与内容结构搭建，覆盖乡村振兴、非遗文化、城市纪实等题材。">Content Planning</span><span data-skill="Creative Conception" data-desc="以广告学方法论做创意发想，服务社会、让创意落地是核心准则。">Creative Conception</span><span data-skill="Photography" data-desc="胶片与数码双修，500px 签约创作者，偏爱自然光影与市井百态。">Photography</span><span data-skill="Video Editing" data-desc="剪辑节奏与叙事逻辑并重，能独立完成从素材到成片的全流程。">Video Editing</span><span data-skill="Platform Operation" data-desc="在「Yibo」发布 AI 短片与创作实验，在「拆营销」分析品牌案例。">Platform Operation</span><span data-skill="Trend Insight" data-desc="持续追踪传播趋势与平台机制，把洞察转化为可执行的选题。">Trend Insight</span><span data-skill="AIGC Creation" data-desc="AI 影像生成与传统工艺融合，皮影戏短片从全国 7726 件作品中脱颖而出并入展 WAIC。">AIGC Creation</span>
+                </div>
+                <div class="skill-detail" id="skillDetail" hidden>
+                    <span class="skill-detail-title mono" id="skillDetailTitle"></span>
+                    <p id="skillDetailDesc"></p>
+                </div>
+                <p class="skill-hint mono">↑ 点击标签查看详情</p>
+            </div>
+        </div>
+
+        <div class="stats reveal">
+            <div class="stat"><b>50<i>万+</i></b><span>《光影叙事》全网播放</span></div>
+            <div class="stat"><b>100<i>万+</i></b><span>国际在线实习作品 · 全网播放</span></div>
+            <div class="stat"><b>20<i>+</i></b><span>主流媒体转载</span></div>
+            <div class="stat"><b>40<i>+</i></b><span>竞赛奖项 · 学院公众号报道</span></div>
+        </div>
+
+        <a class="press-card reveal" href="https://mp.weixin.qq.com/s/EKhKLv-CSVaajQyErDbIbQ" target="_blank" rel="noopener">
+            <span class="press-badge mono">学院报道</span>
+            <div class="press-body">
+                <h3>「以热爱为笔，让创意落地」</h3>
+                <p>南京传媒学院新闻传播学院公众号《南传新发现》专题报道：四十余项竞赛奖项、专业第三、WAIC 展区入展——一名青年创作者的阶段性成长答卷。</p>
+            </div>
+            <span class="press-arrow">↗</span>
+        </a>
+    </section>
+
     <!-- 荣誉 -->
     <section class="section" id="awards">
         <div class="section-head">
@@ -316,13 +332,14 @@
         </div>
         <h2 class="contact-big reveal">让我们<br>搞点创作。</h2>
         <p class="contact-en reveal" style="--d:.1s">Let’s make something worth developing.</p>
-        <p class="contact-note reveal" style="--d:.15s">有项目合作的想法，或者只是想聊聊胶片与影像？随时给我写信。</p>
+        <p class="contact-note reveal" style="--d:.15s">欢迎交流 AI 短片、品牌内容和交互项目。</p>
         <div class="contact-actions reveal" style="--d:.2s">
             <a class="btn magnetic" href="mailto:2027218096@qq.com">2027218096@qq.com <span class="arr">↗</span></a>
         </div>
         <div class="contact-actions link-row reveal" style="--d:.22s">
             <a class="btn ghost magnetic" href="https://github.com/zyb0618" target="_blank" rel="me noopener">GitHub 主页 · zyb0618 <span class="arr">↗</span></a>
             <a class="btn ghost magnetic" href="resume.html">在线个人简历 <span class="arr">↗</span></a>
+            <a class="btn ghost magnetic" href="https://www.douyin.com/user/MS4wLjABAAAAWHrhttL7l480eyErllqcQKEhyCvEnTHFIDEqWYsnifjEuD1M_-P2vI_7LaKXRuf0" target="_blank" rel="me noopener">抖音 · Yibo <span class="arr">↗</span></a>
             <a class="btn ghost magnetic" href="https://v.douyin.com/SYMMhgSlU_U/" target="_blank" rel="noopener">抖音 · 拆营销 <span class="arr">↗</span></a>
             <a class="btn ghost magnetic" href="https://www.xinpianchang.com/u15523439?from=share&channel=Link&type=URL&xpcApp=xpc" target="_blank" rel="noopener">新片场个人主页 <span class="arr">↗</span></a>
         </div>
@@ -350,7 +367,7 @@
         </figure>
     </div>
 
-    <script src="site.js" defer></script>
+    <script src="site.js?v=folio3" defer></script>
     <script type="module" src="hero3d.js"></script>
 </body>
 </html>
