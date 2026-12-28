@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人手记 · 赵艺博的胶片档案</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="journal.css">
+<script src="journal.js" defer></script>
+</head>
+<body>
+<header><a href="./"><i></i> 赵艺博 <small>YIBO ZHAO®</small></a><nav><a href="./#works">作品</a><a href="awards.html">荣誉</a><button id="write">＋ 写手记</button></nav></header>
+<main>
+<section class="cover">
+<div><small>FIELD NOTES &nbsp; / &nbsp; NANJING</small><h1>个人手记</h1><em>Journal</em><p>留一些篇幅，给镜头以外的日子。</p></div>
+<figure><img src="project4.webp" alt="繁花下的街道与行人"><figcaption>01 &nbsp; ▸ &nbsp; 城市显影　/　赵艺博</figcaption></figure>
+</section>
+<div class="bar"><strong id="total">时间线</strong><input type="search" id="search" aria-label="搜索手记" placeholder="搜索文字、地点或日期"></div>
+<section id="feed" aria-live="polite">正在读取手记…</section>
+</main>
+<footer><small>© YIBO ZHAO　/　FILM ARCHIVE</small><a href="./">返回作品集 ↗</a></footer>
+<dialog id="editor">
+<form id="draft">
+<button type="button" class="close" aria-label="收起编辑器">×</button>
+<h2>写手记</h2>
+<p>仅作者可发布。草稿留在当前页面，刷新后清空。</p>
+<label>日期<input id="day" type="date" required></label>
+<label>地点或心情<input id="place" maxlength="28" placeholder="可选"></label>
+<textarea id="words" maxlength="12000" aria-label="手记正文" placeholder="今天有什么想记下的？"></textarea>
+<label>照片 · 最多 9 张<input id="files" type="file" multiple accept="image/*"></label>
+<div id="thumbs"></div>
+<button type="button" id="preview">预览分享卡片 ↗</button>
+<details><summary>如何授权发布？</summary>
+<p>登录 zyb0618，在 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">GitHub 创建细粒度令牌 ↗</a>，仅选 zuopinji 仓库，Contents 设为 Read and write。建议短期有效。令牌仅随请求发往 GitHub，提交后清空。</p></details>
+<input id="token" type="password" autocomplete="off" placeholder="GitHub 细粒度令牌" aria-label="GitHub 细粒度令牌" required>
+<p>文字与照片将公开写入仓库及提交历史。</p>
+<button class="primary" id="publish">公开发布</button>
+<output id="status" role="status"></output>
+</form>
+</dialog>
+<dialog id="poster">
+<button class="close" aria-label="关闭卡片">×</button>
+<canvas width="1080" height="1440"></canvas>
+<div class="actions"><button id="style">切换深浅</button><a id="save" download="Yibo-Journal.png">保存图片</a><button class="primary" id="share">分享图片</button></div>
+<output id="hint"></output>
+</dialog>
+<dialog id="light"><button class="close" aria-label="关闭照片">×</button><img alt="手记照片大图"></dialog>
+</body></html>

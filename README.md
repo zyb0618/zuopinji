@@ -34,6 +34,7 @@
 - **在线作品集（GitHub Pages）**：https://zyb0618.github.io/zuopinji/
 - **赵艺博个人简历页**：https://zyb0618.github.io/zuopinji/resume.html
 - **备用镜像站点**：https://yibozhao.ok.kimi.link/
+- **个人手记**：https://zyb0618.github.io/zuopinji/journal.html
 - **荣誉全记录页**：https://zyb0618.github.io/zuopinji/awards.html
 
 ---
@@ -45,7 +46,7 @@
 | **3D 8mm 胶片放映机** | 基于 `Three.js` + `GLTFLoader` 加载 8mm 放映机模型，支持**拖拽旋转、点击开关放映、双击或点击 `✳` 触发柯达时刻彩蛋** |
 | **胶片视觉与动效系统** | 胶片齿孔走马灯、黄色跑马灯横幅、磁吸交互按钮、自定义双层光标、滚动进度条与悬停作品预览浮窗 |
 | **交互式技能档案** | 点击技能标签即时展开对应实战案例与数据背书（Copywriting / Content Planning / AIGC Creation 等 8 项能力） |
-| **荣誉墙与高清灯箱** | 首页展示 6 项高光奖项，独立 `awards.html` 收录 **18 项**国家级/国际级竞赛证书，支持全屏灯箱与 `ESC` 快捷关闭 |
+| **荣誉墙与高清灯箱** | 首页展示 6 项高光奖项，独立 `awards.html` 收录 **38 项**荣誉与专业证书，支持全屏灯箱与 `ESC` 快捷关闭 |
 | **零构建依赖部署** | 原生 HTML5 / CSS3 / ES Modules + `importmap`，自带零依赖 Node.js 本地预览服务，直接通过 GitHub Pages 静态托管 |
 
 ---
@@ -73,14 +74,14 @@
 ```text
 zuopinji/
 ├── index.html                      # 作品集主页面（Hero 3D / 档案 / 作品 / 荣誉 / 联络）
-├── awards.html                     # 荣誉墙全记录页面（18 项竞赛证书 + 灯箱预览）
+├── awards.html                     # 荣誉墙全记录页面（38 项竞赛证书 + 灯箱预览）
 ├── site.css                        # 胶片档案视觉样式与响应式布局
 ├── site.js                         # 交互逻辑（光标、磁吸按钮、作品预览、技能卡片、灯箱）
 ├── hero3d.js                       # Three.js 8mm 胶片放映机 3D 场景与彩蛋交互
 ├── models/
 │   └── filmstrip_projector_8mm/    # 8mm 放映机 GLTF 模型与 PBR 材质贴图
 ├── vendor/                         # 本地托管的 Three.js 模块与 Loaders
-├── awards/                         # 18 项竞赛获奖证书高清扫描图
+├── awards/                         # 38 项竞赛获奖证书高清扫描图
 ├── project1~4.webp                 # 精选作品预览图（WebP 优化）
 ├── og-card.jpg                     # Open Graph / 社交媒体分享卡片
 ├── dev-server.js                   # 零依赖本地开发服务器

@@ -1301,3 +1301,14 @@ html.has-custom-cursor .award-card {
     }
     .awards-mobile-hint::before { content: ''; width: 24px; height: 2px; background: var(--kodak-red); }
 }
+
+/* Keep the six archive links on one line. */
+@media(max-width:1120px){
+    .site-header .header-meta,.site-header .brand small { display:none }
+}
+@media(max-width:520px){
+    .site-header { gap:8px; padding-inline:12px }
+    .site-header .brand { font-size:15px; gap:5px; white-space:nowrap }
+    .site-header .main-nav { gap:clamp(6px,2.6vw,14px); white-space:nowrap }
+    .site-header .main-nav a { letter-spacing:0; font-size:12px }
+}
