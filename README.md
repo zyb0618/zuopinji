@@ -117,7 +117,7 @@ npm run dev -- --port 8080
   <a href="https://www.xinpianchang.com/u15523439?from=share&channel=Link&type=URL&xpcApp=xpc"><img src="https://img.shields.io/badge/新片场-个人主页-E63946?style=flat-square" alt="新片场" /></a>
   <a href="https://500px.com.cn/yibozhao"><img src="https://img.shields.io/badge/500px-签约创作者-0099E5?style=flat-square" alt="500px" /></a>
   <a href="https://v.douyin.com/SYMMhgSlU_U/"><img src="https://img.shields.io/badge/抖音-拆营销-000000?style=flat-square&logo=tiktok&logoColor=white" alt="抖音" /></a>
-  <a href="mailto:2027218096@qq.com"><img src="https://img.shields.io/badge/Email-2027218096@qq.com-F6C90E?style=flat-square&logo=maildotru&logoColor=black" alt="Email" /></a>
+  <a href="mailto:Yibo_Zhao0618@outlook.com"><img src="https://img.shields.io/badge/Email-Yibo__Zhao0618@outlook.com-F6C90E?style=flat-square&logo=maildotru&logoColor=black" alt="Email: Yibo_Zhao0618@outlook.com" /></a>
 </p>
 
 <div align="center">
