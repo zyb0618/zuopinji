@@ -301,22 +301,22 @@
             </div>
             <div class="studies-grid">
                 <article id="table-sort">
-                    <h3><a href="https://github.com/ant-design/ant-design/pull/60530" target="_blank" rel="noopener">Ant Design <small>#60530 ↗</small></a></h3>
-                    <p>树形表格原本要为每组子行读取排序规则。我把这一步移到递归前，让各层复用比较函数。</p>
+                    <h3><a href="https://github.com/ant-design/ant-design/pull/60530" target="_blank" rel="noopener">Ant Design ↗</a> <small>GitHub 获星超 10 万</small></h3>
+                    <p>蚂蚁集团为企业软件打造了这套界面设计体系。我发现大型表格在排序时会重复处理相同的规则，提交了优化方案。</p>
                     <div class="study-result">
-                        <strong>4.45 → 3.36 ms</strong>
-                        <span>本地纯排序耗时中位数，2,000 个父行各含 5 个子行。</span>
+                        <strong>排序耗时缩短约 24.5%</strong>
+                        <span>本地对比 1.2 万行分组数据的排序耗时中位数，不含页面显示时间。</span>
                     </div>
-                    <footer><a href="https://github.com/ant-design/ant-design/pull/60530#issuecomment-8286295890" target="_blank" rel="noopener">维护者复测记录 ↗</a><span>未合并</span></footer>
+                    <footer><a href="https://github.com/ant-design/ant-design/pull/60530#issuecomment-8286295890" target="_blank" rel="noopener">维护者独立复测认可 ↗</a><span>未合并</span></footer>
                 </article>
                 <article id="markdown-parser">
-                    <h3><a href="https://github.com/markedjs/marked/pull/4650" target="_blank" rel="noopener">Marked <small>#4650 ↗</small></a></h3>
-                    <p>两个解析器共用分词器时，表格可能被读成普通段落。我让分词器在切换时恢复各自的 Markdown 规则。</p>
+                    <h3><a href="https://github.com/markedjs/marked/pull/4650" target="_blank" rel="noopener">Marked ↗</a> <small>GitHub 获星超 3.7 万</small></h3>
+                    <p>微软的代码编辑器 VS Code 也用这款工具显示文档内容。我发现部分表格会变成普通文字，删除线也会消失，便提交了修复方案。</p>
                     <div class="study-result">
-                        <strong>2 项回归测试</strong>
-                        <span>覆盖表格、删除线和换行。修复前均失败，修复后均通过。</span>
+                        <strong>修复方案获维护者批准</strong>
+                        <span>我补充的两项测试都能重现原问题，修复后均通过。</span>
                     </div>
-                    <footer><a href="https://github.com/markedjs/marked/pull/4650#pullrequestreview-6585415783" target="_blank" rel="noopener">维护者已批准 ↗</a><span>未合并</span></footer>
+                    <footer><a href="https://github.com/markedjs/marked/pull/4650#pullrequestreview-6585415783" target="_blank" rel="noopener">查看评审意见 ↗</a><span>未合并</span></footer>
                 </article>
             </div>
         </section>
