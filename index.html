@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Noto+Serif+SC:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="site.css?v=folio4">
+    <link rel="stylesheet" href="site.css?v=folio5">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -203,13 +203,14 @@
             <span class="no mono">(02)</span>
             <span class="label">精选作品 / Selected Works</span>
             <span class="rule"></span>
-            <span class="tag mono">2022 — 2026</span>
+            <span class="tag mono">2022 — 2027</span>
         </div>
 
         <div class="work-jumps" role="navigation" aria-label="按作品类型跳转">
             <a href="#shorts">AI 短片 ↓</a>
             <a href="#interactive">交互作品 ↓</a>
             <a href="#film-photo">影视与摄影 ↓</a>
+            <a href="#open-source">开源实践 ↓</a>
         </div>
 
         <div class="channel" id="shorts">
@@ -292,6 +293,33 @@
                 </div>
             </div>
         </a>
+
+        <section class="code-studies" id="open-source" aria-labelledby="studies-title">
+            <div class="studies-head">
+                <h2 class="folio-label" id="studies-title">D / 开源实践　·　OPEN SOURCE</h2>
+                <span>AI 辅助开发　截至 <time datetime="2027-01-02">2027.01.02</time></span>
+            </div>
+            <div class="studies-grid">
+                <article id="table-sort">
+                    <h3><a href="https://github.com/ant-design/ant-design/pull/60530" target="_blank" rel="noopener">Ant Design <small>#60530 ↗</small></a></h3>
+                    <p>树形表格原本要为每组子行读取排序规则。我把这一步移到递归前，让各层复用比较函数。</p>
+                    <div class="study-result">
+                        <strong>4.45 → 3.36 ms</strong>
+                        <span>本地纯排序耗时中位数，2,000 个父行各含 5 个子行。</span>
+                    </div>
+                    <footer><a href="https://github.com/ant-design/ant-design/pull/60530#issuecomment-8286295890" target="_blank" rel="noopener">维护者复测记录 ↗</a><span>未合并</span></footer>
+                </article>
+                <article id="markdown-parser">
+                    <h3><a href="https://github.com/markedjs/marked/pull/4650" target="_blank" rel="noopener">Marked <small>#4650 ↗</small></a></h3>
+                    <p>两个解析器共用分词器时，表格可能被读成普通段落。我让分词器在切换时恢复各自的 Markdown 规则。</p>
+                    <div class="study-result">
+                        <strong>2 项回归测试</strong>
+                        <span>覆盖表格、删除线和换行。修复前均失败，修复后均通过。</span>
+                    </div>
+                    <footer><a href="https://github.com/markedjs/marked/pull/4650#pullrequestreview-6585415783" target="_blank" rel="noopener">维护者已批准 ↗</a><span>未合并</span></footer>
+                </article>
+            </div>
+        </section>
 
         <div id="workPreview"><img src="project1.webp" alt=""></div>
     </section>

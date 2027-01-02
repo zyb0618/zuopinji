@@ -77,6 +77,12 @@
         .resume-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
         .resume-item-head strong { font-size: 18px; }
         .resume-item-head span { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+        #open-source { scroll-margin-top: 88px; }
+        #open-source h2 { flex-wrap: wrap; gap: 2px 12px; margin-bottom: 4px; }
+        #open-source .review-date { color: var(--ink-soft); font-size: 14px; margin-bottom: 18px; }
+        #open-source a { text-decoration: underline; text-decoration-color: var(--kodak-deep); text-underline-offset: 4px; }
+        #open-source a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+        #open-source .resume-item { break-inside: avoid; }
         .resume-ul { padding-left: 20px; color: var(--ink-soft); }
         .resume-ul li { margin-bottom: 6px; }
         .resume-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
@@ -91,10 +97,14 @@
         @media print {
             #scrollProgress, #cursorDot, #cursorRing, .site-header, .resume-cta-row, .site-footer { display: none !important; }
             body { background: #fff !important; color: #111 !important; }
-            .awards-page-head { padding-top: 12px !important; }
-            .resume-wrap { padding: 12px 0 0 !important; max-width: 100% !important; }
-            .resume-block { padding: 16px 0 !important; break-inside: avoid; }
-            .resume-link-card { border-color: #ccc !important; }
+            .awards-page-head { padding: 0 !important; }
+            .awards-page-title { font-size: 32pt; }
+            .resume-block h2 { margin-bottom: 10px; }
+            .resume-item { margin-bottom: 14px; }
+            .resume-item-head strong { font-size: 12pt; }
+            .resume-wrap { padding: 12px 0 0 !important; max-width: 100% !important; font-size: 11pt; line-height: 1.5; }
+            .resume-block { padding: 12px 0 !important; break-inside: avoid; }
+            .resume-link-card { padding: 10px 12px; border-color: #ccc !important; }
         }
     </style>
 </head>
@@ -206,6 +216,29 @@
                     <b>手势圣诞树（MediaPipe AI）<i class="arr">↗</i></b>
                     <span>纯前端 8 步 AI 手势识别 3D 圣诞树 · 111 项单测通过</span>
                 </a>
+            </div>
+        </section>
+
+        <section class="resume-block" id="open-source">
+            <h2>开源协作 <small>Open Source</small></h2>
+            <p class="review-date">AI 辅助开发与验证　评审状态截至 <time datetime="2027-01-02">2027.01.02</time></p>
+            <div class="resume-item">
+                <div class="resume-item-head">
+                    <strong><a href="https://github.com/ant-design/ant-design/pull/60530" target="_blank" rel="noopener">Ant Design #60530 ↗</a>　树形表格排序优化</strong>
+                    <span><a href="https://github.com/ant-design/ant-design/pull/60530#issuecomment-8286295890" target="_blank" rel="noopener">维护者复测认可 ↗</a>　未合并</span>
+                </div>
+                <ul class="resume-ul">
+                    <li>在递归排序中复用比较函数。对 2,000 个父行、每行 5 个子行的表格进行本地测试，纯排序耗时中位数从 4.45 ms 降至 3.36 ms，<strong>缩短约 24.5%</strong>，不含渲染时间。</li>
+                </ul>
+            </div>
+            <div class="resume-item">
+                <div class="resume-item-head">
+                    <strong><a href="https://github.com/markedjs/marked/pull/4650" target="_blank" rel="noopener">Marked #4650 ↗</a>　Markdown 解析修复</strong>
+                    <span><a href="https://github.com/markedjs/marked/pull/4650#pullrequestreview-6585415783" target="_blank" rel="noopener">维护者已批准 ↗</a>　未合并</span>
+                </div>
+                <ul class="resume-ul">
+                    <li>修复多个解析器共用分词器时表格被误判为普通段落、删除线失效的问题。新增 <strong>2 项回归测试</strong>，修复前均失败，修复后均通过。</li>
+                </ul>
             </div>
         </section>
 

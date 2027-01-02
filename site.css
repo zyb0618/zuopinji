@@ -1374,7 +1374,7 @@ html.has-custom-cursor .award-card {
 #works .section-head{margin-bottom:12px}
 .work-jumps{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3vw,40px);margin-bottom:clamp(26px,4vw,56px);font:14px var(--mono)}
 .work-jumps a{padding:13px 0;color:#d2d0c8}
-#shorts,#interactive,#film-photo{scroll-margin-top:100px}
+#shorts,#interactive,#film-photo,.code-studies,.code-studies article{scroll-margin-top:100px}
 .triptych a{display:block;min-width:0}
 .triptych span{display:block;font:13px var(--mono);padding-top:10px}
 .triptych a:is(:hover,:focus-visible),.work-jumps a:is(:hover,:focus-visible){color:var(--kodak)}
@@ -1382,4 +1382,37 @@ html.has-custom-cursor .award-card {
     .work-jumps{font-size:12px;justify-content:space-between;gap:5px}
     .triptych span{font-size:12px}
     #works .section-head .tag{display:none}
+}
+
+/* 开源实践 */
+.code-studies { margin-top: clamp(60px, 7vw, 110px); }
+.studies-head, .code-studies footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 20px;
+    font: 13px/1.7 var(--mono);
+    color: #c4c1b6;
+}
+.studies-head { margin-bottom: 18px; }
+.works .studies-head h2.folio-label { margin: 0; }
+.studies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px clamp(24px, 5vw, 72px);
+}
+.code-studies article { display: flex; flex-direction: column; border-top: 1px solid var(--line-light); padding-top: 22px; }
+.code-studies h3 { font-size: clamp(26px, 2.7vw, 46px); line-height: 1.35; }
+.code-studies small { font: 14px var(--mono); color: var(--kodak); white-space: nowrap; }
+.code-studies p { color: #d2d0c8; margin: 14px 0 22px; max-width: 36em; }
+.study-result { margin-top: auto; }
+.study-result strong { display: block; font-size: clamp(22px, 2.1vw, 34px); font-variant-numeric: tabular-nums; }
+.study-result span { color: #c4c1b6; font-size: 14px; }
+.code-studies footer { margin-top: 18px; }
+.code-studies footer a { color: var(--paper); border-bottom: 1px solid var(--kodak); padding-block: 5px; }
+.code-studies a:is(:hover, :focus-visible) { color: var(--kodak); }
+@media (max-width: 900px) {
+    .studies-grid { grid-template-columns: 1fr; }
+    .code-studies p { max-width: none; margin: 10px 0 14px; }
 }
